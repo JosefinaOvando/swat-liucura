@@ -113,6 +113,19 @@ observaciones_dga <- observaciones_dga |>
     mes = mes_calendario(fecha)
   )
 
+# Guardar las observaciones utilizadas en el análisis estacional.
+dir.create(
+  "datos/procesados",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+write_csv(
+  observaciones_dga,
+  "datos/procesados/observaciones_dga.csv",
+  na = "NA"
+)
+
 estacional_dga <- observaciones_dga |>
   group_by(panel, mes) |>
   summarise(
@@ -123,7 +136,7 @@ estacional_dga <- observaciones_dga |>
     .groups = "drop"
   )
 
-colores_dga <- setNames(c("#00786E", "#226585", "#85462A"), paneles)
+colores_dga <- setNames(rep("#0072B2", length(paneles)), paneles)
 
 fig_estacional <- ggplot(estacional_dga, aes(mes, mediana, colour = panel)) +
   geom_linerange(aes(ymin = p25, ymax = p75), linewidth = 0.9, alpha = 0.62) +
@@ -155,6 +168,8 @@ fig_estacional <- ggplot(estacional_dga, aes(mes, mediana, colour = panel)) +
 dir.create("output", showWarnings = FALSE)
 dir.create("figuras", showWarnings = FALSE)
 write_csv(estacional_dga, "output/estacional_dga.csv")
-write_csv(control_nitrato, "output/control_nitrato_dga.csv")
+write_csv(control_nitrato,"output/validacion/control_nitrato_dga.csv",
+  na = "NA"
+)
 ggsave("figuras/estacionalidad_dga.png", fig_estacional,
        width = 8, height = 7.3, dpi = 300, bg = "white")
