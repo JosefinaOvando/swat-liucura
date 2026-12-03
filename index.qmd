@@ -5,23 +5,20 @@ author: "Josefina Ovando León"
 toc: false
 ---
 
-![](imagenes/rio_liucura.jpg){.foto-rio fig-alt="Fotografía del río Liucura, Región de La Araucanía, Chile."}
-
-
 ::: {.presentacion}
 ## ¿Cómo cambia el caudal entre coberturas del suelo?
 
-Este proyecto compara el caudal simulado por SWAT+ utilizando
-tres fuentes de cobertura del suelo: Catastro CONAF,
+Este proyecto compara los caudales simulados por SWAT+ utilizando
+tres productos de cobertura del suelo: Catastro CONAF 2024,
 MapBiomas 2024 y CLDynamic 2018.
 
 El análisis evalúa el desempeño frente al caudal observado
-y profundiza en la simulación con CONAF para condiciones
+y profundiza en la simulación con la cobertura de CONAF para condiciones
 de caudales bajos, medios y altos.
 
 Finalmente, presenta el comportamiento estacional de los
 registros observados de sedimentos y nitrato de la DGA,
-como contexto regional.
+como contexto regional y exploratorio.
 
 [Leer el análisis](analisis.qmd){.enlace-principal}
 :::
@@ -29,8 +26,8 @@ como contexto regional.
 ## Datos y métodos
 
 Consulta el [inventario y diccionario de datos](informe/datos.qmd)
-para conocer los archivos utilizados, sus unidades y los controles
-aplicados. Allí también encontrarás las tablas de resultados
+para conocer los archivos utilizados y sus unidades.
+Allí también encontrarás las tablas de resultados
 disponibles para descargar.
 
 ## Código y reproducibilidad
