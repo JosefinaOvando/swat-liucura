@@ -38,15 +38,15 @@
     "objectID": "index.html#cómo-cambia-el-caudal-entre-coberturas-del-suelo",
     "href": "index.html#cómo-cambia-el-caudal-entre-coberturas-del-suelo",
     "title": "Tres coberturas del suelo, una cuenca",
-    "section": "¿Cómo cambia el caudal entre coberturas del suelo?",
-    "text": "¿Cómo cambia el caudal entre coberturas del suelo?\nEste proyecto compara el caudal simulado por SWAT+ utilizando tres fuentes de cobertura del suelo: Catastro CONAF, MapBiomas 2024 y CLDynamic 2018.\nEl análisis evalúa el desempeño frente al caudal observado y profundiza en la simulación con CONAF para condiciones de caudales bajos, medios y altos.\nFinalmente, presenta el comportamiento estacional de los registros observados de sedimentos y nitrato de la DGA, como contexto regional.\nLeer el análisis"
+    "section": "",
+    "text": "Este proyecto compara los caudales simulados por SWAT+ utilizando tres productos de cobertura del suelo: Catastro CONAF 2024, MapBiomas 2024 y CLDynamic 2018.\nEl análisis evalúa el desempeño frente al caudal observado y profundiza en la simulación con la cobertura de CONAF para condiciones de caudales bajos, medios y altos.\nFinalmente, presenta el comportamiento estacional de los registros observados de sedimentos y nitrato de la DGA, como contexto regional y exploratorio.\nLeer el análisis"
   },
   {
     "objectID": "index.html#datos-y-métodos",
     "href": "index.html#datos-y-métodos",
     "title": "Tres coberturas del suelo, una cuenca",
     "section": "Datos y métodos",
-    "text": "Datos y métodos\nConsulta el inventario y diccionario de datos para conocer los archivos utilizados, sus unidades y los controles aplicados. Allí también encontrarás las tablas de resultados disponibles para descargar."
+    "text": "Datos y métodos\nConsulta el inventario y diccionario de datos para conocer los archivos utilizados y sus unidades. Allí también encontrarás las tablas de resultados disponibles para descargar."
   },
   {
     "objectID": "index.html#código-y-reproducibilidad",
@@ -103,5 +103,12 @@
     "title": "Respuesta ecohidrológica simulada del río Liucura",
     "section": "Fuentes",
     "text": "Fuentes\n\nCAMELS-CL, Centro de Ciencia del Clima y la Resiliencia. Alvarez-Garreton et al. (2018).\nBanco Nacional de Aguas, Dirección General de Aguas. Reportes históricos de calidad de agua y sedimentos.\nSWAT+, salidas de canal.\nGupta et al. (2009), descomposición del error y KGE."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Tres coberturas del suelo, una cuenca",
+    "section": "",
+    "text": "Este proyecto compara los caudales simulados por SWAT+ utilizando tres productos de cobertura del suelo: Catastro CONAF 2024, MapBiomas 2024 y CLDynamic 2018.\nEl análisis evalúa el desempeño frente al caudal observado y profundiza en la simulación con la cobertura de CONAF para condiciones de caudales bajos, medios y altos.\nFinalmente, presenta el comportamiento estacional de los registros observados de sedimentos y nitrato de la DGA, como contexto regional y exploratorio.\nLeer el análisis"
   }
 ]
