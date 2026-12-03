@@ -65,3 +65,4 @@ stopifnot(
   "SWAT+: hay caudales inválidos" =
     all(is.finite(swat_mensual$q_sim) & swat_mensual$q_sim >= 0)
 )
+

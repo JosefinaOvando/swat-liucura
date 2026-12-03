@@ -7,18 +7,20 @@ Proyecto final del curso Visualización de Datos Medioambientales, AGP3141.
 
 ## Objetivo
 
-Comparar el caudal simulado mediante SWAT+ al utilizar tres productos de
-cobertura del suelo —CONAF, MapBiomas y CLDynamic- y contrastarlo con
+Comparar los caudales simulados mediante el software SWAT+ al utilizar tres productos de
+cobertura del suelo distintas — Catastro de Vegetación de CONAF, MapBiomas y CLDynamic- y contrastarlos con
 observaciones de la estación Río Liucura en Liucura, disponibles en CAMELS-CL.
 
-El análisis incluye RMSE, NSE, PBIAS y KGE. Posteriormente se examina el
-desempeño de CONAF para meses de caudal bajo, intermedio y alto. También se
+Se realizó un análisis de desempeño con las métricas: RMSE, NSE, PBIAS y KGE. Posteriormente, para la cobertura con el mejor desempeño se examinó su compórtamiento para los meses de caudal bajo, intermedio y alto. Por último, se
 describe la estacionalidad de sedimentos observados en el río Trancura y
-nitrato observado en el río Pucón en Balseadero Quelhue.
+nitrato observado en el río Pucón en Balseadero Quelhue, a modo de análisis exploratorio de esos datos.
 
-## Organización
+## Organización carpetas
 
 - `datos/`: archivos de entrada.
+     |`observados/` : registros de caudales, sedimentos y nitratos
+     |`swat_simulados/`: archivos de salida para cada cobertura evaluada. 
+     |`procesados/`
 - `scripts/`: lectura de datos, cálculos y figuras.
 - `output/`: tablas generadas.
 - `figuras/`: gráficos exportados.
