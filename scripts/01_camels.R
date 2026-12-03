@@ -67,3 +67,32 @@ message(
   "CAMELS-CL: ", nrow(caudal_mensual), " meses calendario; ",
   sum(!is.na(caudal_mensual$q_obs)), " con todos sus días válidos."
 )
+
+# Guardar el archivo control completo, incluidos los meses con NA.
+dir.create(
+  "output/validacion",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+readr::write_csv(
+  caudal_mensual,
+  "output/validacion/control_caudal_mensual.csv",
+  na = "NA"
+)
+
+# Guardar para los cálculos solo los meses observados completos.
+dir.create(
+  "datos/procesados",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+caudal_mensual_completo <- caudal_mensual |>
+  filter(!is.na(q_obs))
+
+readr::write_csv(
+  caudal_mensual_completo,
+  "datos/procesados/caudal_observado_mensual.csv"
+)
+

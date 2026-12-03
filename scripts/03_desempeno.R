@@ -5,8 +5,35 @@ library(ggplot2)
 library(readr)
 library(tidyr)
 
+# Leer los datos procesados.
+caudal_mensual <- read_csv(
+  "datos/procesados/caudal_observado_mensual.csv",
+  col_types = cols(
+    fecha = col_date(),
+    dias_calendario = col_integer(),
+    dias_validos = col_integer(),
+    q_obs = col_double()
+  )
+)
+
+swat_mensual <- read_csv(
+  "datos/procesados/swat_mensual.csv",
+  col_types = cols(
+    cobertura = col_character(),
+    fecha = col_date(),
+    q_sim = col_double(),
+    sed_t_mes = col_double(),
+    no3_kg_n_mes = col_double()
+  )
+)
+
+coberturas <- c("CONAF", "MapBiomas", "CLDynamic")
+
+swat_mensual <- swat_mensual |>
+  mutate(cobertura = factor(cobertura, levels = coberturas))
+
+# El archivo procesado contiene los meses observados completos.
 observados_validos <- caudal_mensual |>
-  filter(!is.na(q_obs)) |>
   select(fecha, q_obs)
 
 pares <- swat_mensual |>
@@ -15,10 +42,6 @@ pares <- swat_mensual |>
   filter(n_distinct(cobertura) == length(coberturas)) |>
   ungroup()
 
-meses_excluidos <- caudal_mensual |>
-  anti_join(distinct(pares, fecha), by = "fecha") |>
-  mutate(motivo = if_else(is.na(q_obs), "Observación mensual incompleta",
-                          "Mes ausente en alguna corrida"))
 
 stopifnot("Se necesitan al menos tres meses comunes." = n_distinct(pares$fecha) >= 3L)
 
@@ -91,7 +114,11 @@ diagnostico_conaf <- conaf |>
 # Conserva el calendario completo para que los meses excluidos dejen cortes.
 serie_caudal <- tidyr::expand_grid(
   cobertura = factor(coberturas, levels = coberturas),
-  fecha = caudal_mensual$fecha
+  fecha = seq.Date(
+    min(swat_mensual$fecha),
+    max(swat_mensual$fecha),
+    by = "month"
+  )
 ) |>
   left_join(
     select(pares, cobertura, fecha, q_obs, q_sim),
@@ -117,6 +144,10 @@ dir.create("figuras", showWarnings = FALSE)
 write_csv(desempeno_coberturas, "output/desempeno_coberturas.csv", na = "")
 write_csv(diagnostico_conaf, "output/diagnostico_conaf.csv", na = "")
 write_csv(umbrales_conaf, "output/umbrales_conaf.csv")
-write_csv(caudal_mensual, "output/control_caudal_mensual.csv", na = "")
-write_csv(meses_excluidos, "output/meses_excluidos.csv", na = "")
-ggsave("figuras/caudal_coberturas.png", fig_caudal, width = 9, height = 6, dpi = 300)
+ggsave(
+  "figuras/caudal_coberturas.png",
+  fig_caudal,
+  width = 9,
+  height = 6,
+  dpi = 300
+)

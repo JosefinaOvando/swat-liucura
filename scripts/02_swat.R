@@ -66,3 +66,15 @@ stopifnot(
     all(is.finite(swat_mensual$q_sim) & swat_mensual$q_sim >= 0)
 )
 
+# Guardar las simulaciones procesadas.
+dir.create(
+  "datos/procesados",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+readr::write_csv(
+  swat_mensual,
+  "datos/procesados/swat_mensual.csv",
+  na = "NA"
+)
