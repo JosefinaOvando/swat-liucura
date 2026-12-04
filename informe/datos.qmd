@@ -14,7 +14,149 @@ toc: true
 
 Los tres reportes DGA se leen desde `datos/observados/`. El script admite los nombres descargados con o sin el sufijo `(2)`. Cada serie histórica DGA conserva su propia ventana de muestreo.
 
-## Controles y cálculo
+## Diccionario de datos {#diccionario}
+
+La tabla describe las variables utilizadas en el análisis.
+Se construye con `tribble()`, siguiendo el enfoque trabajado
+en el curso.
+
+```{r}
+#| label: diccionario-datos
+#| echo: true
+
+diccionario <- tibble::tribble(
+  ~variable, ~descripcion, ~tipo, ~unidad, ~valores_esperados,
+
+  "q_obs",
+  "Caudal medio mensual observado",
+  "Numérica",
+  "m³/s",
+  "Finito y ≥ 0. NA en meses incompletos del control; sin NA en los procesados para desempeño",
+
+  "q_sim",
+  "Caudal medio mensual simulado",
+  "Numérica",
+  "m³/s",
+  "Finito y ≥ 0; sin NA",
+
+  "sed_t_mes",
+  "Masa mensual de sedimentos simulada",
+  "Numérica",
+  "t/mes",
+  "Finito y ≥ 0; cota superior por justificar",
+
+  "no3_kg_n_mes",
+  "Masa mensual de nitrato simulado, expresada como N",
+  "Numérica",
+  "kg N/mes",
+  "Finito y ≥ 0; cota superior por justificar",
+
+  "valor",
+  "Observación DGA de la serie identificada por panel",
+  "Numérica",
+  "Sedimentos: mg/L. Nitrato: unidad no indicada",
+  "Finito y ≥ 0 en los registros incluidos; interpretar junto a la marca de calidad"
+)
+
+knitr::kable(diccionario)
+```
+
+`fecha` identifica el día o mes de cada registro.
+`cobertura` identifica la corrida de SWAT+ y `panel` distingue
+las series observadas de sedimentos y nitrato.
+
+## Validación de datos {#validacion}
+
+El diccionario define los valores esperados. Los controles
+permiten revisar si los datos cumplen esas condiciones.
+Documentar una regla no significa que su comprobación ya
+esté implementada.
+
+### Datos ausentes y registros excluidos
+
+Un `NA` representa un valor ausente; no equivale a cero.
+Los archivos originales se conservan y no se reemplazan
+los faltantes por ceros ni por valores interpolados.
+
+**Caudal observado.** Se calcula el promedio mensual solo
+cuando todos los días del mes tienen caudal válido.
+Los meses incompletos quedan registrados con `NA` en el
+reporte de control y se excluyen del archivo procesado
+utilizado para calcular el desempeño.
+
+**Nitrato observado.** El resumen estacional incluye registros
+con `=` o sin marca. Los registros con `<` indican valores
+inferiores al límite reportado y no son valores exactos.
+Estos registros y los marcados con `?` se excluyen del
+resumen, pero se conservan en los archivos originales.
+Excluir valores bajo límite puede aumentar la mediana
+respecto de la distribución completa.
+
+**Sedimentos observados.** Un día sin muestra no implica
+necesariamente un dato perdido: se necesitaría conocer
+el calendario de muestreo. El script comprueba que las
+observaciones utilizadas tengan fechas válidas y
+concentraciones finitas y no negativas.
+
+La siguiente tabla resume los reportes de control.
+
+```{r}
+#| label: resumen-faltantes
+#| echo: false
+
+control_caudal <- readr::read_csv(
+  "output/validacion/control_caudal_mensual.csv",
+  show_col_types = FALSE
+)
+
+control_nitrato_pagina <- readr::read_csv(
+  "output/validacion/control_nitrato_dga.csv",
+  show_col_types = FALSE
+)
+
+resumen_faltantes <- tibble::tribble(
+  ~indicador, ~cantidad,
+  "Días sin caudal válido",
+  sum(control_caudal$dias_calendario - control_caudal$dias_validos),
+  "Meses del periodo",
+  nrow(control_caudal),
+  "Meses observados completos",
+  sum(!is.na(control_caudal$q_obs)),
+  "Meses observados incompletos",
+  sum(is.na(control_caudal$q_obs)),
+  "Registros de nitrato antes del filtro",
+  sum(control_nitrato_pagina$total),
+  "Registros de nitrato incluidos",
+  sum(control_nitrato_pagina$incluidos),
+  "Registros de nitrato bajo límite (<)",
+  sum(control_nitrato_pagina$bajo_limite),
+  "Registros de nitrato tratados como dudosos (?)",
+  sum(control_nitrato_pagina$dudosos)
+)
+
+knitr::kable(resumen_faltantes)
+```
+
+Los conteos de días, meses y registros son diferentes y
+no deben sumarse entre sí.
+
+### Posibles causas de los datos ausentes
+
+No conocemos la causa de cada ausencia. Los siguientes
+ejemplos son hipótesis, no mecanismos confirmados.
+
+| Mecanismo | Ejemplo hipotético |
+|---|---|
+| MCAR | Pérdida accidental de registros independiente del caudal y de otras variables. |
+| MAR | La ausencia depende del mes registrado, pero no del caudal faltante una vez considerado ese mes. |
+| MNAR | Una crecida supera la capacidad del sensor y los caudales más altos quedan sin registrar. |
+
+Excluir meses incompletos permite comparar datos disponibles,
+pero no elimina posibles sesgos. Si faltan principalmente
+crecidas o meses de una estación, esas condiciones estarán
+menos representadas en la evaluación.
+
+### Controles y cálculos implementados
 
 - Los scripts `01_camels.R` y `02_swat.R` comprueban fechas, claves y unidades antes de cruzar las series. Un mes es comparable si tiene caudal observado completo y una simulación válida en las tres coberturas.
 - `03_desempeno.R` estima RMSE, NSE, PBIAS y KGE (Gupta et al., 2009). El signo del PBIAS sigue la convención simulado menos observado. P25 y P75 se calculan con el caudal **observado** de los meses comparables. Los umbrales se aplican al diagnóstico de CONAF.
@@ -27,11 +169,13 @@ Los tres reportes DGA se leen desde `datos/observados/`. El script admite los no
 | [Desempeño por cobertura](../output/desempeno_coberturas.csv) | Meses comunes, RMSE, NSE, PBIAS, KGE y sus componentes. |
 | [Diagnóstico de CONAF](../output/diagnostico_conaf.csv) | Medianas observadas y simuladas, error mediano y métricas por rango. |
 | [Umbrales de CONAF](../output/umbrales_conaf.csv) | P25 y P75 del caudal observado en m³/s. |
-| [Control de caudal mensual](../output/control_caudal_mensual.csv) y [meses excluidos](../output/meses_excluidos.csv) | Días válidos y motivo de exclusión. |
-| [Estacionalidad DGA](../output/estacional_dga.csv) y [control del nitrato](../output/control_nitrato_dga.csv) | Número de registros, mediana, percentiles y control de marcas por mes. |
+| [Control de caudal mensual](../output/validacion/control_caudal_mensual.csv) | Calendario mensual completo, días válidos y meses incompletos identificados con NA. |
+| [Estacionalidad DGA](../output/estacional_dga.csv) | Número de registros, mediana y percentiles por mes calendario. |
+| [Control del nitrato](../output/validacion/control_nitrato_dga.csv) | Conteos de registros incluidos, bajo límite y tratados como dudosos. |
 
 ## Fuentes
 
 - [CAMELS-CL](https://www.cr2.cl/camels-cl/) y [Alvarez-Garreton et al. (2018)](https://doi.org/10.5194/hess-22-5817-2018).
 - [Banco Nacional de Aguas](https://snia.mop.gob.cl/BNAConsultas/reportes).
 - [Documentación de salidas de canal de SWAT+](https://docs.swat.tamu.edu/62.0.1/output-reference/channel-sediment-nutrient/).
+- [The Missing Book](https://tmb.njtierney.com/): conceptos sobre datos ausentes.

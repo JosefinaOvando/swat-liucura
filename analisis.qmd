@@ -22,6 +22,10 @@ source("scripts/01_camels.R", encoding = "UTF-8")
 source("scripts/02_swat.R", encoding = "UTF-8")
 source("scripts/03_desempeno.R", encoding = "UTF-8")
 source("scripts/04_estacionalidad.R", encoding = "UTF-8")
+# Calendario completo para informar la cobertura de los datos.
+control_mensual_informe <- read_csv(
+  "output/validacion/control_caudal_mensual.csv",
+  show_col_types = FALSE)
 
 decimal <- function(x, digitos = 1L) {
   formatC(x, format = "f", digits = digitos, decimal.mark = ",", big.mark = ".")
@@ -53,9 +57,9 @@ tema_informe <- theme_minimal(base_size = 13) +
 
 ## Pregunta y enfoque
 
-**¿Cómo cambia el caudal simulado del río Liucura al usar el Catastro CONAF, MapBiomas 2024 o CLDynamic 2018 como insumo de cobertura del suelo en SWAT+?** Primero se contrastan las tres corridas con el caudal observado. Después se examina en qué rango de caudal se concentra el error de CONAF. El cierre presenta las concentraciones observadas de sedimentos en el Trancura y los valores de nitrato en Quelhue como contexto regional.
+**¿Cómo cambia el caudal simulado del río Liucura al usar el Catastro CONAF, MapBiomas 2024 o CLDynamic 2018 como insumo de cobertura del suelo en SWAT+?**
 
-Se trabajó con las salidas mensuales de SWAT+ entre **`r year(inicio)` y `r year(fin)`** y con la serie diaria CAMELS-CL de Río Liucura en Liucura (9416001). Un mes observado se considera válido cuando dispone de caudal en todos sus días. El cruce por fecha y la selección de meses presentes en las tres corridas dejan **`r n_distinct(pares$fecha)` de `r nrow(caudal_mensual)` meses** para la comparación. Se usa `cha001` como canal candidato. Su correspondencia con la estación está pendiente de verificar en la red de drenaje y mediante el área aportante.
+Se trabajó con las salidas mensuales de SWAT+ entre `r year(inicio)` y `r year(fin)` y con la serie diaria CAMELS-CL de Río Liucura en Liucura (9416001). Un mes observado se considera válido cuando dispone de caudal en todos sus días. El cruce por fecha y la selección de meses presentes en las tres corridas dejan `r n_distinct(pares$fecha)` de `r nrow(control_mensual_informe)` meses para la comparación. Se usa `cha001` como canal candidato, extraído de las salidas de SWAT+.
 
 ## Comparación de las tres coberturas
 
@@ -71,7 +75,7 @@ serie_caudal |>
   ggplot(aes(fecha, caudal, colour = serie, linetype = serie)) +
   geom_line(linewidth = 0.75, na.rm = TRUE) +
   facet_wrap(vars(cobertura), ncol = 1) +
-  scale_colour_manual(NULL, values = c(Observado = "#193944", Simulado = "#A24F26")) +
+  scale_colour_manual(NULL, values = c(Observado = "#0072B2", Simulado = "#D55E00")) +
   scale_linetype_manual(NULL, values = c(Observado = "solid", Simulado = "longdash")) +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y",
                expand = expansion(mult = c(0.01, 0.01))) +
@@ -93,7 +97,7 @@ knitr::kable(
 
 ## Dónde se concentra el error de CONAF
 
-Los rangos se definen con los percentiles del **caudal mensual observado**. Se considera **bajo** hasta P25 (`r decimal(umbrales_conaf$p25_m3s, 2)` m³/s), **alto** desde P75 (`r decimal(umbrales_conaf$p75_m3s, 2)` m³/s) e **intermedio** entre ambos. Cada mes simulado se asigna al grupo de su observación. Esto permite contabilizar la subestimación de un mes alto dentro del rango alto.
+Los rangos se definen con los percentiles del **caudal mensual observado**. Se considera **bajo** hasta P25 (`r decimal(umbrales_conaf$p25_m3s, 2)` m³/s), **alto** desde P75 (`r decimal(umbrales_conaf$p75_m3s, 2)` m³/s) e **intermedio** entre ambos. A cada mes simulado se le asigna al grupo de su observación. Esto permite contabilizar la subestimación de un mes alto dentro del rango alto.
 
 ```{r}
 #| label: fig-rangos
@@ -111,7 +115,7 @@ ggplot(medianas, aes(caudal, rango)) +
     inherit.aes = FALSE, linewidth = 1.2, colour = "#ADC2C7"
   ) +
   geom_point(aes(colour = serie, shape = serie), size = 3.6) +
-  scale_colour_manual(NULL, values = c(Observado = "#193944", Simulado = "#A24F26")) +
+  scale_colour_manual(NULL, values = c(Observado = "#0072B2", Simulado = "#D55E00")) +
   scale_shape_manual(NULL, values = c(Observado = 16, Simulado = 17)) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.07))) +
   labs(x = "Caudal mensual mediano (m³/s)", y = "Rango observado") +
@@ -140,8 +144,7 @@ La DGA midió sedimentos en el **río Trancura antes del Llafenco** y nitrato en
 ```{r}
 #| label: fig-estacional
 #| fig-height: 6.9
-#| fig-cap: "Sedimentos y nitrato observados, agrupados por mes calendario. El punto muestra la mediana y la barra cubre los percentiles 25 a 75. Cada panel tiene escala propia. Fuente: registros históricos de la DGA."
-#| fig-alt: "Tres paneles muestran la mediana mensual y el intervalo intercuartílico de sedimentos rutinarios, sedimentos integrados y nitrato. El tamaño del punto representa el número de registros."
+#| fig-cap: "Estacionalidad de los registros observados de sedimentos y nitrato. Los puntos representan las medianas; las barras, los percentiles 25–75; y su tamaño, el número de registros incluidos. Los paneles tienen escalas verticales independientes. Fuente: DGA."
 fig_estacional
 ```
 
@@ -156,17 +159,34 @@ max_int <- estacional_dga |>
   slice_max(mediana, n = 1, with_ties = FALSE)
 ```
 
-La mayor mediana mensual de sedimentos aparece en **`r max_rut$mes`** en el muestreo rutinario (`r decimal(max_rut$mediana, 2)` mg/L) y en **`r max_int$mes`** en el integrado (`r decimal(max_int$mediana, 2)` mg/L). En Quelhue se incluyeron **`r sum(control_nitrato$incluidos)` de `r sum(control_nitrato$total)` registros de nitrato**. El control de calidad registra `r sum(control_nitrato$bajo_limite)` resultados bajo el límite reportado y `r sum(control_nitrato$dudosos)` con marca de duda. Estas observaciones quedaron fuera del resumen. Los meses con una sola observación tienen un intervalo reducido al punto. La exclusión de valores bajo el límite puede elevar la mediana de los meses con más observaciones censuradas.
+La mayor mediana mensual de sedimentos aparece en **`r max_rut$mes`** en el muestreo rutinario (`r decimal(max_rut$mediana, 2)` mg/L) y en **`r max_int$mes`** en el integrado (`r decimal(max_int$mediana, 2)` mg/L). En Quelhue se incluyeron **`r sum(control_nitrato$incluidos)` de `r sum(control_nitrato$total)` registros de nitrato**. El control de calidad registra `r sum(control_nitrato$bajo_limite)` resultados bajo el límite reportado y y `r sum(control_nitrato$dudosos)` con la marca `?` en el campo `CALIDAD`.Los registros marcados con `<` o `?` se excluyeron del resumen estacional y se conservaron en los archivos originales. El significado de la marca `?` está pendiente de confirmar con la documentación de la fuente. Los meses con una sola observación tienen un intervalo reducido al punto. La exclusión de valores bajo el límite puede elevar la mediana de los meses con más observaciones censuradas.
 
-La unidad analítica del nitrato no viene en el archivo DGA, por eso se grafica el **valor reportado**. Ambos sitios representan otras áreas aportantes y sus registros dan contexto regional. El diagnóstico de desempeño de este trabajo se limita al caudal del Liucura.
+La unidad analítica del nitrato no viene en el archivo DGA, por eso se grafica el **valor reportado**. Ambos sitios representan otras áreas aportantes, distintas a la subcuenca estudiada, y sus registros dan contexto regional. El diagnóstico de desempeño de este trabajo se limita al caudal del Liucura.
 
 ## Conclusión
 
-La comparación común permite elegir CONAF para las pruebas siguientes y localizar sus errores según el caudal observado. El contraste cuantifica las diferencias entre las corridas disponibles. Para atribuirlas a la cobertura del suelo hay que cotejar las configuraciones de las corridas y confirmar que el canal represente la misma cuenca aportante que la estación 9416001.
+Este trabajo permitió comparar el desempeño de los caudales simulados
+por SWAT+ utilizando tres productos de cobertura del suelo: CONAF,
+MapBiomas y CLDynamic. La comparación con el caudal observado permitió
+identificar diferencias entre las corridas y orientar la elección de
+CONAF para continuar el análisis. El diagnóstico de caudales bajos,
+intermedios y altos permitió examinar en qué condiciones se concentran
+los errores, aportando una base para planificar la calibración del modelo.
+Estos resultados constituyen una evaluación inicial y no implican que
+el modelo ya esté calibrado.
+
+Ante la escasez de información local de sedimentos y nitrato, se exploró
+la estacionalidad de los registros disponibles en el Trancura y Quelhue.
+Este análisis permite reconocer patrones mensuales y vacíos de información,
+y orientar futuros muestreos y la búsqueda de observaciones para la
+calibración. Sin embargo, estos registros corresponden a otras estaciones
+y no permiten calibrar directamente las salidas de la subcuenca del
+Liucura. Para ello será necesario verificar la correspondencia espacial,
+temporal y de unidades entre las observaciones y las simulaciones.
 
 ## Fuentes
 
-- [CAMELS-CL, Centro de Ciencia del Clima y la Resiliencia](https://www.cr2.cl/camels-cl/). [Alvarez-Garreton et al. (2018)](https://doi.org/10.5194/hess-22-5817-2018).
-- [Banco Nacional de Aguas, Dirección General de Aguas](https://snia.mop.gob.cl/BNAConsultas/reportes). Reportes históricos de calidad de agua y sedimentos.
-- [SWAT+, salidas de canal](https://docs.swat.tamu.edu/62.0.1/output-reference/channel-sediment-nutrient/).
-- [Gupta et al. (2009), descomposición del error y KGE](https://doi.org/10.1016/j.jhydrol.2009.08.003).
+-   [CAMELS-CL, Centro de Ciencia del Clima y la Resiliencia](https://www.cr2.cl/camels-cl/). [Alvarez-Garreton et al. (2018)](https://doi.org/10.5194/hess-22-5817-2018).
+-   [Banco Nacional de Aguas, Dirección General de Aguas](https://snia.mop.gob.cl/BNAConsultas/reportes). Reportes históricos de calidad de agua y sedimentos.
+-   [SWAT+, salidas de canal](https://docs.swat.tamu.edu/62.0.1/output-reference/channel-sediment-nutrient/).
+-   [Gupta et al. (2009), descomposición del error y KGE](https://doi.org/10.1016/j.jhydrol.2009.08.003).

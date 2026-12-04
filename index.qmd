@@ -25,10 +25,10 @@ como contexto regional y exploratorio.
 
 ## Datos y métodos
 
-Consulta el [inventario y diccionario de datos](informe/datos.qmd)
-para conocer los archivos utilizados y sus unidades.
-Allí también encontrarás las tablas de resultados
-disponibles para descargar.
+Consulta los [datos y métodos](informe/datos.qmd)
+para revisar los insumos, el diccionario de variables,
+los controles de calidad y el tratamiento de los datos ausentes.
+Allí también encontrarás las tablas de resultados para descargar.
 
 ## Código y reproducibilidad
 
