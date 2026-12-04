@@ -58,9 +58,3 @@ son etapas previas.
 
 Los scripts se ejecutan automáticamente al generar el informe.
 
-
-## Fuentes
-
-- [CAMELS-CL](https://www.cr2.cl/camels-cl/)
-- [Dirección General de Aguas](https://dga.mop.gob.cl/)
-- [Documentación de SWAT+](https://swatplus.gitbook.io/io-docs/)

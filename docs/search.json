@@ -74,7 +74,7 @@
     "href": "index.html#área-de-estudio",
     "title": "Tres coberturas del suelo, una cuenca",
     "section": "Área de estudio",
-    "text": "Área de estudio\nLa subcuenca del río Liucura se localiza principalmente en la comuna de Pucón, Región de La Araucanía, y forma parte del sistema del río Pucón o Trancura, dentro de la cuenca del río Toltén. La unidad hidrográfica oficial Río Liucura abarca aproximadamente 363,8 km² y comprende ecosistemas de bosques templados y ambientes andinos (Ministerio del Medio Ambiente, s. f.). En su valle, los usos agrícolas y la trayectoria agroganadera conviven con el turismo y una creciente expansión residencial vinculada a parcelas de agrado y segundas viviendas. Estas transformaciones se relacionan con la fragmentación del espacio rural y del bosque nativo, y con tensiones entre usos productivos, residenciales, de conservación y espirituales (Caro Mansilla, 2020). En este contexto, la modelación de la cuenca puede aportar información sobre su respuesta hidrológica y, una vez calibrada y evaluada, apoyar el análisis de alternativas de manejo y restauración.\n\n\n\nLocalización de la subcuenca del río Liucura y su contexto hidrográfico.\n\n\nConsulta los datos y métodos para revisar los insumos, el diccionario de variables, los controles de calidad y el tratamiento de los datos ausentes. Allí también encontrarás las tablas de resultados para descargar."
+    "text": "Área de estudio\nLa subcuenca del río Liucura se localiza principalmente en la comuna de Pucón, Región de La Araucanía, y forma parte del sistema del río Pucón o Trancura, dentro de la cuenca del río Toltén. La unidad hidrográfica oficial Río Liucura abarca aproximadamente 363,8 km² y comprende ecosistemas de bosques templados y ambientes andinos (Ministerio del Medio Ambiente, s. f.). En su valle, los usos agrícolas y la trayectoria agroganadera conviven con el turismo y una creciente expansión residencial vinculada a parcelas de agrado y segundas viviendas. Estas transformaciones se relacionan con la fragmentación del espacio rural y del bosque nativo, y con tensiones entre usos productivos, residenciales, de conservación y espirituales (Caro Mansilla, 2020). En este contexto,la modelación hidrológica aporta valiosa información sobre los procesos biofísicos de la cuenca y su dinámica temporal, incluyendo los caudales, el transporte de sedimentos y nutrientes y la calidad del agua. Esta información permite evaluar los efectos potenciales de distintos escenarios de uso del suelo y restauración, apoyando una planificación territorial que integre el funcionamiento de los ecosistemas y las necesidades de las comunidades locales.\n\n\n\nLocalización de la subcuenca del río Liucura y su contexto hidrográfico. El símbolo de estrella indica la estación fluviométrica Río Liucura en Liucura (código 9416001) de la Dirección General de Aguas (DGA).Elaboración propia.\n\n\nConsulta los datos y métodos para revisar los insumos, el diccionario de variables, los controles de calidad y el tratamiento de los datos ausentes. Allí también encontrarás las tablas de resultados para descargar."
   },
   {
     "objectID": "index.html#código-y-reproducibilidad",
@@ -88,14 +88,14 @@
     "href": "analisis.html",
     "title": "Respuesta ecohidrológica simulada del río Liucura",
     "section": "",
-    "text": "¿Cómo cambia el caudal simulado del río Liucura al usar el Catastro CONAF, MapBiomas 2024 o CLDynamic 2018 como insumo de cobertura del suelo en SWAT+?\nSe trabajó con las salidas mensuales de SWAT+ entre 1984 y 2019 y con la serie diaria CAMELS-CL de Río Liucura en Liucura (9416001). Un mes observado se considera válido cuando dispone de caudal en todos sus días. El cruce por fecha y la selección de meses presentes en las tres corridas dejan 354 de 432 meses para la comparación. Se usa cha001 como canal candidato, extraído de las salidas de SWAT+."
+    "text": "##Contextualización\nLa transformación del territorio plantea la necesidad de comprender cómo la cobertura del suelo influye en el funcionamiento ecohidrológico. Su representación cartográfica puede modificar los resultados de una modelación, incluso cuando se analiza una misma cuenca (Cüceloğlu et al., 2021). Por ello, comparar distintos productos de cobertura permite evaluar la sensibilidad de los caudales simulados y orientar la selección de un insumo para continuar la calibración de SWAT+. Este trabajo constituye una primera etapa hacia la evaluación de escenarios de manejo y restauración que contribuyan a abordar las problemáticas socioecológicas del territorio."
   },
   {
     "objectID": "analisis.html#pregunta-y-enfoque",
     "href": "analisis.html#pregunta-y-enfoque",
     "title": "Respuesta ecohidrológica simulada del río Liucura",
-    "section": "",
-    "text": "¿Cómo cambia el caudal simulado del río Liucura al usar el Catastro CONAF, MapBiomas 2024 o CLDynamic 2018 como insumo de cobertura del suelo en SWAT+?\nSe trabajó con las salidas mensuales de SWAT+ entre 1984 y 2019 y con la serie diaria CAMELS-CL de Río Liucura en Liucura (9416001). Un mes observado se considera válido cuando dispone de caudal en todos sus días. El cruce por fecha y la selección de meses presentes en las tres corridas dejan 354 de 432 meses para la comparación. Se usa cha001 como canal candidato, extraído de las salidas de SWAT+."
+    "section": "Pregunta y enfoque",
+    "text": "Pregunta y enfoque\n¿Cómo cambia el caudal simulado del río Liucura al usar el Catastro CONAF, MapBiomas 2024 o CLDynamic 2018 como insumo de cobertura del suelo en SWAT+?\nSe trabajó con las salidas mensuales de SWAT+ entre 1984 y 2019 y con la serie diaria CAMELS-CL de Río Liucura en Liucura (9416001). Un mes observado se considera válido cuando dispone de caudal en todos sus días. El cruce por fecha y la selección de meses presentes en las tres corridas dejan 354 de 432 meses para la comparación. Se usa cha001 como canal candidato, extraído de las salidas de SWAT+."
   },
   {
     "objectID": "analisis.html#comparación-de-las-tres-coberturas",
@@ -130,6 +130,13 @@
     "href": "analisis.html#fuentes",
     "title": "Respuesta ecohidrológica simulada del río Liucura",
     "section": "Fuentes",
-    "text": "Fuentes\n\nCAMELS-CL, Centro de Ciencia del Clima y la Resiliencia. Alvarez-Garreton et al. (2018).\nBanco Nacional de Aguas, Dirección General de Aguas. Reportes históricos de calidad de agua y sedimentos.\nSWAT+, salidas de canal.\nGupta et al. (2009), descomposición del error y KGE."
+    "text": "Fuentes"
+  },
+  {
+    "objectID": "analisis.html#fuentes-1",
+    "href": "analisis.html#fuentes-1",
+    "title": "Respuesta ecohidrológica simulada del río Liucura",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nAlvarez-Garreton, C., et al. (2018). The CAMELS-CL dataset: Catchment attributes and meteorology for large sample studies – Chile dataset. Hydrology and Earth System Sciences, 22, 5817–5846. Artículo · Acceso a CAMELS-CL.\nCaro Mansilla, P. (2020). Transformaciones del espacio rural y bosque nativo en contexto de migraciones y turistificación: El caso del Valle de Liucura en la comuna de Pucón, Región de La Araucanía. Tesis de magíster, Pontificia Universidad Católica de Chile. Documento.\nCüceloğlu, G., Seker, D. Z., Tanık, A., & Öztürk, İ. (2021). Analyzing effects of two different land use datasets on hydrological simulations by using SWAT model. International Journal of Environment and Geoinformatics, 8(2). Artículo.\nDirección General de Aguas. (s. f.). Banco Nacional de Aguas: reportes históricos de calidad de agua y sedimentos. Ministerio de Obras Públicas. Consulta de datos.\nGupta, H. V., Kling, H., Yilmaz, K. K., & Martinez, G. F. (2009). Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. Journal of Hydrology, 377(1–2), 80–91. Artículo.\nMinisterio del Medio Ambiente. (s. f.). Subsubcuenca Río Liucura (código BNA 09416). Sistema de Información y Monitoreo de Biodiversidad (SIMBIO). Ficha territorial.\nNash, J. E., & Sutcliffe, J. V. (1970). River flow forecasting through conceptual models part I — A discussion of principles. Journal of Hydrology, 10(3), 282–290. Artículo.\nSWAT+. (s. f.). Channel sediment and nutrient outputs. Documentación de salidas de canal, versión 62.0.1. Documentación."
   }
 ]
