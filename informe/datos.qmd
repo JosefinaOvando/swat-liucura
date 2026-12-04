@@ -22,7 +22,7 @@ en el curso.
 
 ```{r}
 #| label: diccionario-datos
-#| echo: true
+#| echo: false
 
 diccionario <- tibble::tribble(
   ~variable, ~descripcion, ~tipo, ~unidad, ~valores_esperados,
@@ -43,13 +43,13 @@ diccionario <- tibble::tribble(
   "Masa mensual de sedimentos simulada",
   "Numérica",
   "t/mes",
-  "Finito y ≥ 0; cota superior por justificar",
+  "Finito y ≥ 0",
 
   "no3_kg_n_mes",
   "Masa mensual de nitrato simulado, expresada como N",
   "Numérica",
   "kg N/mes",
-  "Finito y ≥ 0; cota superior por justificar",
+  "Finito y ≥ 0",
 
   "valor",
   "Observación DGA de la serie identificada por panel",
@@ -172,6 +172,15 @@ menos representadas en la evaluación.
 | [Control de caudal mensual](../output/validacion/control_caudal_mensual.csv) | Calendario mensual completo, días válidos y meses incompletos identificados con NA. |
 | [Estacionalidad DGA](../output/estacional_dga.csv) | Número de registros, mediana y percentiles por mes calendario. |
 | [Control del nitrato](../output/validacion/control_nitrato_dga.csv) | Conteos de registros incluidos, bajo límite y tratados como dudosos. |
+
+## Declaración de uso de inteligencia artificial
+
+Se utilizó ChatGPT como herramienta de apoyo para organizar el
+repositorio, desarrollar y corregir códigos en R y Quarto, y resolver
+errores.
+
+La inteligencia artificial no se utilizó para generar observaciones
+ambientales ni resultados simulados de SWAT+. 
 
 ## Fuentes
 
