@@ -55,6 +55,11 @@ tema_informe <- theme_minimal(base_size = 13) +
   )
 ```
 
+##Contextualización
+
+La transformación del territorio plantea la necesidad de comprender cómo la cobertura del suelo influye en el funcionamiento ecohidrológico. Su representación cartográfica puede modificar los resultados de una modelación, incluso cuando se analiza una misma cuenca (Cüceloğlu et al., 2021). Por ello, comparar distintos productos de cobertura permite evaluar la sensibilidad de los caudales simulados y orientar la selección de un insumo para continuar la calibración de SWAT+. 
+Este trabajo constituye una primera etapa hacia la evaluación de escenarios de manejo y restauración que contribuyan a abordar las problemáticas socioecológicas del territorio.
+
 ## Pregunta y enfoque
 
 **¿Cómo cambia el caudal simulado del río Liucura al usar el Catastro CONAF, MapBiomas 2024 o CLDynamic 2018 como insumo de cobertura del suelo en SWAT+?**
@@ -165,28 +170,53 @@ La unidad analítica del nitrato no viene en el archivo DGA, por eso se grafica 
 
 ## Conclusión
 
-Este trabajo permitió comparar el desempeño de los caudales simulados
-por SWAT+ utilizando tres productos de cobertura del suelo: CONAF,
-MapBiomas y CLDynamic. La comparación con el caudal observado permitió
-identificar diferencias entre las corridas y orientar la elección de
-CONAF para continuar el análisis. El diagnóstico de caudales bajos,
-intermedios y altos permitió examinar en qué condiciones se concentran
-los errores, aportando una base para planificar la calibración del modelo.
-Estos resultados constituyen una evaluación inicial y no implican que
-el modelo ya esté calibrado.
+Este trabajo permitió comparar el desempeño de los caudales simulados por SWAT+ utilizando tres productos de cobertura del suelo: CONAF, MapBiomas y CLDynamic. La comparación con el caudal observado permitió identificar diferencias entre las corridas y orientar la elección de CONAF para continuar el análisis. El diagnóstico de caudales bajos, intermedios y altos permitió examinar en qué condiciones se concentran los errores, aportando una base para planificar la calibración del modelo. Estos resultados constituyen una evaluación inicial y no implican que el modelo ya esté calibrado.
 
-Ante la escasez de información local de sedimentos y nitrato, se exploró
-la estacionalidad de los registros disponibles en el Trancura y Quelhue.
-Este análisis permite reconocer patrones mensuales y vacíos de información,
-y orientar futuros muestreos y la búsqueda de observaciones para la
-calibración. Sin embargo, estos registros corresponden a otras estaciones
-y no permiten calibrar directamente las salidas de la subcuenca del
-Liucura. Para ello será necesario verificar la correspondencia espacial,
-temporal y de unidades entre las observaciones y las simulaciones.
+Ante la escasez de información local de sedimentos y nitrato, se exploró la estacionalidad de los registros disponibles en el Trancura y Quelhue. Este análisis permite reconocer patrones mensuales y vacíos de información, y orientar futuros muestreos y la búsqueda de observaciones para la calibración. Sin embargo, estos registros corresponden a otras estaciones y no permiten calibrar directamente las salidas de la subcuenca del Liucura. Para ello será necesario verificar la correspondencia espacial, temporal y de unidades entre las observaciones y las simulaciones.
 
 ## Fuentes
 
--   [CAMELS-CL, Centro de Ciencia del Clima y la Resiliencia](https://www.cr2.cl/camels-cl/). [Alvarez-Garreton et al. (2018)](https://doi.org/10.5194/hess-22-5817-2018).
--   [Banco Nacional de Aguas, Dirección General de Aguas](https://snia.mop.gob.cl/BNAConsultas/reportes). Reportes históricos de calidad de agua y sedimentos.
--   [SWAT+, salidas de canal](https://docs.swat.tamu.edu/62.0.1/output-reference/channel-sediment-nutrient/).
--   [Gupta et al. (2009), descomposición del error y KGE](https://doi.org/10.1016/j.jhydrol.2009.08.003).
+## Fuentes
+
+- Alvarez-Garreton, C., et al. (2018). *The CAMELS-CL dataset:
+  Catchment attributes and meteorology for large sample studies – Chile
+  dataset*. Hydrology and Earth System Sciences, 22, 5817–5846.
+  [Artículo](https://doi.org/10.5194/hess-22-5817-2018) ·
+  [Acceso a CAMELS-CL](https://www.cr2.cl/camels-cl/).
+
+- Caro Mansilla, P. (2020). *Transformaciones del espacio rural y bosque
+  nativo en contexto de migraciones y turistificación: El caso del Valle
+  de Liucura en la comuna de Pucón, Región de La Araucanía*.
+  Tesis de magíster, Pontificia Universidad Católica de Chile.
+  [Documento](https://estudiosurbanos.uc.cl/wp-content/uploads/2022/01/TESIS-PCM.pdf).
+
+- Cüceloğlu, G., Seker, D. Z., Tanık, A., & Öztürk, İ. (2021).
+  *Analyzing effects of two different land use datasets on hydrological
+  simulations by using SWAT model*.
+  International Journal of Environment and Geoinformatics, 8(2).
+  [Artículo](https://dergipark.org.tr/en/pub/ijegeo/article/828112).
+
+- Dirección General de Aguas. (s. f.). *Banco Nacional de Aguas:
+  reportes históricos de calidad de agua y sedimentos*.
+  Ministerio de Obras Públicas.
+  [Consulta de datos](https://snia.mop.gob.cl/BNAConsultas/reportes).
+
+- Gupta, H. V., Kling, H., Yilmaz, K. K., & Martinez, G. F. (2009).
+  *Decomposition of the mean squared error and NSE performance criteria:
+  Implications for improving hydrological modelling*.
+  Journal of Hydrology, 377(1–2), 80–91.
+  [Artículo](https://doi.org/10.1016/j.jhydrol.2009.08.003).
+
+- Ministerio del Medio Ambiente. (s. f.). *Subsubcuenca Río Liucura
+  (código BNA 09416)*. Sistema de Información y Monitoreo de
+  Biodiversidad (SIMBIO).
+  [Ficha territorial](https://simbio.mma.gob.cl/Subsubcuencas/VistaImpresion/09416).
+
+- Nash, J. E., & Sutcliffe, J. V. (1970). *River flow forecasting
+  through conceptual models part I — A discussion of principles*.
+  Journal of Hydrology, 10(3), 282–290.
+  [Artículo](https://doi.org/10.1016/0022-1694%2870%2990255-6).
+
+- SWAT+. (s. f.). *Channel sediment and nutrient outputs*.
+  Documentación de salidas de canal, versión 62.0.1.
+  [Documentación](https://docs.swat.tamu.edu/62.0.1/output-reference/channel-sediment-nutrient/).

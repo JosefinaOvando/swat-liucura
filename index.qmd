@@ -37,12 +37,10 @@ agroganadera conviven con el turismo y una creciente expansión
 residencial vinculada a parcelas de agrado y segundas viviendas.
 Estas transformaciones se relacionan con la fragmentación del espacio
 rural y del bosque nativo, y con tensiones entre usos productivos,
-residenciales, de conservación y espirituales (Caro Mansilla, 2020). En este contexto,
-la modelación de la cuenca puede aportar información sobre su respuesta
-hidrológica y, una vez calibrada y evaluada, apoyar el análisis de
-alternativas de manejo y restauración.
+residenciales, de conservación y espirituales (Caro Mansilla, 2020). 
+En este contexto,la modelación hidrológica aporta valiosa información sobre los procesos biofísicos de la cuenca y su dinámica temporal, incluyendo los caudales, el transporte de sedimentos y nutrientes y la calidad del agua. Esta información permite evaluar los efectos potenciales de distintos escenarios de uso del suelo y restauración, apoyando una planificación territorial que integre el funcionamiento de los ecosistemas y las necesidades de las comunidades locales.
 
-![Localización de la subcuenca del río Liucura y su contexto hidrográfico.](imagenes/subcuenca_liucura.png){width=100% fig-alt="Mapa de la subcuenca del río Liucura, destacada en azul, y de los ríos y lagos de su entorno."}
+![Localización de la subcuenca del río Liucura y su contexto hidrográfico. El símbolo de estrella indica la estación fluviométrica Río Liucura en Liucura (código 9416001) de la Dirección General de Aguas (DGA).Elaboración propia.](imagenes/subcuenca_liucura.png){width=100% fig-alt="Mapa de la subcuenca del río Liucura, destacada en azul, y de los ríos y lagos de su entorno."}
 
 
 Consulta los [datos y métodos](informe/datos.qmd)
