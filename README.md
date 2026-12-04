@@ -5,6 +5,10 @@ Proyecto final del curso Visualización de Datos Medioambientales, AGP3141.
 **Autora:** Josefina Ovando León  
 **Institución:** Pontificia Universidad Católica de Chile
 
+**[Ver el informe y los resultados](https://josefinaovando.github.io/swat-liucura/)**
+
+[Datos y métodos](https://josefinaovando.github.io/swat-liucura/informe/datos.html)
+
 ## Objetivo
 
 Comparar los caudales simulados mediante el software SWAT+ al utilizar tres productos de
@@ -18,11 +22,11 @@ nitrato observado en el río Pucón en Balseadero Quelhue, a modo de análisis e
 ## Organización carpetas
 
 - `datos/`: archivos de entrada.
-     |`observados/` : registros de caudales, sedimentos y nitratos
-     |`swat_simulados/`: archivos de salida para cada cobertura evaluada. 
-     |`procesados/`
+    -  |`observados/` : registros de caudales, sedimentos y nitratos. 
+    -  |`swat_simulados/`: archivos de salida para cada cobertura evaluada. 
+    -  |`procesados/`: tablas observadas y simuladas preparadas para el análisis.
 - `scripts/`: lectura de datos, cálculos y figuras.
-- `output/`: tablas generadas.
+- `output/`: tablas generadas y validación de datos.
 - `figuras/`: gráficos exportados.
 - `analisis.qmd`: informe reproducible.
 - `index.qmd`: portada del sitio.
@@ -30,6 +34,21 @@ nitrato observado en el río Pucón en Balseadero Quelhue, a modo de análisis e
 - `docs/`: sitio web generado por Quarto.
 
 ## Reproducir el informe
+## Datos y reproducibilidad
+
+Los archivos originales se conservan separados de los datos
+procesados y de los resultados. Los meses de caudal observado
+incompletos se documentan y se excluyen de las métrica, no se
+reemplazan los faltantes por cero.
+
+El tratamiento de los registros DGA, las unidades y las
+limitaciones se explican en
+[Datos y métodos](https://josefinaovando.github.io/swat-liucura/informe/datos.html).
+
+La reproducibilidad de esta entrega abarca el postprocesamiento
+de las salidas disponibles de SWAT+ y el análisis de las observaciones.
+La preparación meteorológica, espacial y la ejecución del modelo
+son etapas previas.
 
 1. Instalar R y Quarto.
 2. Abrir `swat-liucura.Rproj` en RStudio.
