@@ -7,7 +7,7 @@ coberturas <- c("CONAF", "MapBiomas", "CLDynamic")
 canales <- c(CONAF = 1L, MapBiomas = 1L, CLDynamic = 1L)
 
 leer_canal <- function(cobertura, canal) {
-  ruta <- file.path("datos", "swat", cobertura, "channel_sd_mon.csv")
+  ruta <- file.path("datos", "swat_simulados", cobertura, "channel_sd_mon.csv")
   encabezado <- readLines(ruta, n = 3, warn = FALSE)
   if (length(encabezado) != 3L) {
     stop("Encabezado SWAT+ incompleto en ", ruta, call. = FALSE)
