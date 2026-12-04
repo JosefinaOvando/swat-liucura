@@ -25,6 +25,11 @@ como contexto regional y exploratorio.
 
 ## Datos y métodos
 
+## Área de estudio
+
+![Localización de la subcuenca del río Liucura y su contexto hidrográfico.](imagenes/subcuenca_liucura.png){width=100% fig-alt="Mapa de la subcuenca del río Liucura, destacada en azul, y de los ríos y lagos de su entorno."}
+
+
 Consulta los [datos y métodos](informe/datos.qmd)
 para revisar los insumos, el diccionario de variables,
 los controles de calidad y el tratamiento de los datos ausentes.
